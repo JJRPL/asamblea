@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Administración · Votación</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Login -->
+  <div class="wrap" id="login-view">
+    <div class="brandbar">
+      <div class="dot">A</div>
+      <div><b>Panel de administración</b><small>Acceso restringido</small></div>
+    </div>
+    <section class="card">
+      <h1 class="title-lg">Código de acceso</h1>
+      <p class="sub">Ingresa el código de administrador para continuar.</p>
+      <input id="admin-code" type="password" inputmode="numeric" placeholder="••••" autocomplete="off" />
+      <button id="btn-login" style="margin-top:12px">Entrar</button>
+      <div id="login-msg"></div>
+    </section>
+  </div>
+
+  <!-- Panel -->
+  <div class="wrap wrap-wide hidden" id="panel-view">
+    <div class="brandbar">
+      <div class="dot">A</div>
+      <div style="flex:1"><b>Panel de administración</b><small>Asamblea de propietarios</small></div>
+      <button class="tab" id="btn-refresh">↻ Actualizar</button>
+      <button class="tab" id="btn-logout">Salir</button>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="resumen">Resumen</button>
+      <button class="tab" data-tab="codigos">Códigos</button>
+      <button class="tab" data-tab="preguntas">Preguntas</button>
+      <button class="tab" data-tab="resultados">Resultados</button>
+    </div>
+
+    <!-- RESUMEN -->
+    <section class="tab-panel" id="tab-resumen">
+      <div class="stat-grid" id="stat-grid"></div>
+      <div class="card" style="margin-top:16px">
+        <div class="section-head"><h2>Exportar</h2></div>
+        <p class="hint" style="margin-top:0">Descarga respaldos en formato CSV (se abren en Excel).</p>
+        <div class="toolbar">
+          <button class="btn-ghost btn-sm" id="exp-codes">⬇ Exportar códigos</button>
+          <button class="btn-ghost btn-sm" id="exp-votes">⬇ Exportar votos</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CÓDIGOS -->
+    <section class="tab-panel hidden" id="tab-codigos">
+      <div class="card">
+        <div class="section-head">
+          <div><h2>Códigos por apartamento</h2><p class="hint" style="margin:4px 0 0" id="codes-info"></p></div>
+          <div class="toolbar">
+            <button class="btn-sm" id="gen-codes">Generar códigos</button>
+            <button class="btn-ghost btn-sm" id="exp-codes2">⬇ Exportar CSV</button>
+          </div>
+        </div>
+        <input id="code-search" type="text" placeholder="Buscar por apartamento o nombre…" style="margin-bottom:12px" />
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Apto</th><th>Propietario</th><th>Coef.</th><th>Código</th><th>Resp.</th><th>Último voto</th></tr></thead>
+            <tbody id="codes-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- PREGUNTAS -->
+    <section class="tab-panel hidden" id="tab-preguntas">
+      <div class="card">
+        <div class="section-head"><h2>Nueva pregunta</h2></div>
+        <label>Texto de la pregunta</label>
+        <textarea id="q-new-text" rows="2" placeholder="Ej: ¿Aprueba el presupuesto para el año 2026?"></textarea>
+        <label style="margin-top:14px">Opciones de respuesta</label>
+        <div class="opt-fields" id="opt-fields"></div>
+        <button class="btn-ghost btn-sm" id="add-opt" style="margin-top:8px">+ Agregar opción</button>
+        <button id="create-q" style="margin-top:14px">Crear pregunta</button>
+        <div id="q-new-msg"></div>
+      </div>
+      <div class="card">
+        <div class="section-head"><h2>Preguntas</h2></div>
+        <div id="questions-list"></div>
+      </div>
+    </section>
+
+    <!-- RESULTADOS -->
+    <section class="tab-panel hidden" id="tab-resultados">
+      <div id="results-list"></div>
+    </section>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>

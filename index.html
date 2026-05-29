@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+  <title>Votación · Conjunto Residencial</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <div class="brandbar">
+      <div class="dot">V</div>
+      <div>
+        <b>Asamblea de Propietarios</b>
+        <small>Sistema de votación electrónica</small>
+      </div>
+    </div>
+
+    <!-- Paso 1: ingresar código -->
+    <section id="step-code" class="card">
+      <h1 class="title-lg">Ingresa tu código</h1>
+      <p class="sub">Escribe el código de 5 dígitos asignado a tu apartamento.</p>
+      <input id="code" class="code-input" type="text" inputmode="numeric" maxlength="5"
+             placeholder="•••••" autocomplete="off" />
+      <button id="btn-lookup">Continuar</button>
+      <div id="lookup-msg"></div>
+    </section>
+
+    <!-- Paso 2: confirmar apartamento -->
+    <section id="step-confirm" class="card hidden">
+      <p class="center muted" style="margin:0 0 8px">¿Estos datos son correctos?</p>
+      <div class="apt-card">
+        <div class="apt-num" id="c-apt"></div>
+        <div class="apt-name" id="c-name"></div>
+        <div class="apt-coef">Coeficiente de participación: <span class="badge" id="c-coef"></span></div>
+      </div>
+      <div class="row-btns">
+        <button class="btn-ghost" id="btn-back">No, volver</button>
+        <button id="btn-confirm">Sí, es correcto</button>
+      </div>
+    </section>
+
+    <!-- Paso 3: pregunta -->
+    <section id="step-question" class="card hidden">
+      <div class="progress" id="q-progress"></div>
+      <div class="q-text" id="q-text"></div>
+      <div class="options" id="q-options"></div>
+      <button id="btn-vote" disabled>Enviar voto</button>
+      <div id="vote-msg"></div>
+    </section>
+
+    <!-- Paso 4: terminado -->
+    <section id="step-done" class="card center hidden">
+      <div class="big-emoji">✓</div>
+      <h2 id="done-title">¡Gracias por votar!</h2>
+      <p class="sub" id="done-text"></p>
+      <button class="btn-ghost" id="btn-finish">Salir</button>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

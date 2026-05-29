@@ -1,0 +1,34 @@
+services:
+  - type: web
+    name: votacion-conjunto
+    runtime: node
+    plan: free            # Gratis. OJO: el plan free NO conserva datos al reiniciar.
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: ADMIN_CODE
+        value: "9706"
+
+# ───────────────────────────────────────────────────────────────────────────
+# PERSISTENCIA DE DATOS (importante para una votación real)
+#
+# El plan FREE de Render apaga el servicio tras ~15 min sin uso y BORRA el
+# archivo de datos al reiniciar. Para una asamblea, tienes 3 opciones:
+#
+#  A) (RECOMENDADO para tu caso) Correrlo en TU computador + un túnel gratuito
+#     de Cloudflare, para que los celulares entren por internet y los datos
+#     queden seguros en tu disco. Ver README, sección "Opción recomendada".
+#
+#  B) Render con disco persistente (sin pérdida de datos): cambia "plan: free"
+#     por "plan: starter" (USD 7/mes, puedes cancelarlo al terminar) y agrega:
+#
+#         disk:
+#           name: datos
+#           mountPath: /var/data
+#           sizeGB: 1
+#
+#     y añade la variable de entorno  DB_PATH = /var/data/db.json
+#
+#  C) Render free tal cual (gratis): funciona, pero exporta los votos seguido
+#     y mantén el panel activo durante la votación. Ver README.
+# ───────────────────────────────────────────────────────────────────────────

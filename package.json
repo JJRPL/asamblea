@@ -1,0 +1,16 @@
+{
+  "name": "votacion-conjunto",
+  "version": "1.0.0",
+  "description": "Sistema de votación por coeficiente para conjuntos residenciales (propiedad horizontal).",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.22.2"
+  }
+}
